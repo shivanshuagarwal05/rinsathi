@@ -1,0 +1,228 @@
+/* General Styles */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+/* 🔥 Dashboard box (index जैसा UI) */
+.dashboard-box {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+}
+
+#typingText::after {
+  content: "|";
+  animation: blink 1s infinite;
+  margin-left: 5px;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.dashboard-box h1 {
+  font-size: 2rem;
+  color: #1b263b;
+  line-height: 1.3;
+}
+
+/* animation reuse */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #2c3e50, #34495e);
+  color: #ecf0f1;
+  padding: 30px 20px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 15px 0;
+}
+
+.sidebar a {
+  color: #ecf0f1;
+  text-decoration: none;
+  font-size: 16px;
+  display: block;
+  padding: 10px 15px;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.sidebar a:hover {
+  background-color: #1abc9c;
+  color: #fff;
+}
+
+/* Main Content Styles */
+.main-content {
+  flex-grow: 1;
+  padding: 40px;
+  background-color: #ffffff;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.02);
+  min-width: 0; 
+  overflow-x: auto;  
+}
+
+.free {
+  color: #2980b9;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.activate-button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-bottom: 25px;
+}
+
+.activate-button:hover {
+  background-color: #2980b9;
+}
+
+/* List and Instruction Styling */
+ol {
+  padding-left: 20px;
+  margin-bottom: 20px;
+}
+
+ol li {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+/* Credential Highlight */
+.credential {
+  background-color: #ecf0f1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+}
+
+/* Notes Styling */
+.notes {
+  background-color: #fcf8e3;
+  padding: 20px;
+  border-left: 6px solid #f0ad4e;
+  border-radius: 4px;
+  margin-top: 30px;
+}
+
+.notes p {
+  margin: 10px 0;
+  font-size: 15px;
+  color: #555;
+}
+ /* 🔥 HARD FIX */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* 🔥 सभी elements को control में रखेगा */
+* {
+  box-sizing: border-box;
+}
+/* 📱 Mobile Responsive Styles */
+@media only screen and (max-width: 600px) {
+  .container {
+    flex-direction: column;
+    overflow: hidden; 
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .sidebar h2 {
+    font-size: 20px;
+  }
+
+  .sidebar ul {
+    padding: 0;
+  }
+
+  .sidebar ul li {
+    margin: 10px 0;
+  }
+
+  .sidebar a {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .free {
+    font-size: 22px;
+  }
+
+  .activate-button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .notes {
+    font-size: 14px;
+  }
+ 
+
+}

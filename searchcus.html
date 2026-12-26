@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Search Existing Customer</title>
+    <link rel="stylesheet" href="searchcus.css?v=2" />
+  </head>
+  <body>
+    <!-- MOBILE MENU BUTTON -->
+<div class="mobile-menu-btn" onclick="toggleSidebar()">
+  ☰
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+    <div class="container">
+      <nav class="sidebar" id="sidebar">
+        <div class="logo">
+
+  <img
+  src="assests/images/logof.png"
+  alt="RinSathi Logo"
+  class="sidebar-logo">
+
+</div>
+        <ul>
+          <li>
+            <a href="afterlogin.php" id="backToDashboard">Back to Dashboard</a>
+          </li>
+        </ul>
+      </nav>
+
+      <main class="main-content">
+        <!-- <h1>Add New Customer</h1> -->
+
+        <form onsubmit="return false;">
+          <section>
+            <h2>Search Existing Customer</h2>
+
+<div class="search-box">
+
+  <input
+    type="text"
+    id="searchInput"
+    name="searchInput"
+    placeholder="Search by Name, Aadhar or Mobile Number"
+  />
+
+  <button
+    type="button"
+    class="search-btn"
+    onclick="searchCustomer()"
+  >
+    🔍 Search
+  </button>
+
+</div>
+
+<div id="msg"></div>
+
+            <!-- Customer Details -->
+            <div id="customerDetails" style="display: none; margin-top: 20px">
+          
+<div class="details-grid">
+
+              <div id="customerBox" class="detail-card"> <h3 onclick="toggleSection('customerContent')"> Customer Details ▼ </h3> <div id="customerContent">
+
+              <p><strong>Customer ID:</strong> <span id="customerID"></span></p>
+              <p><strong>Full Name:</strong> <span id="customerName"></span></p>
+              <p>
+                <strong>Father's Name / Husband Name:</strong>
+                <span id="customerFatherName"></span>
+              </p>
+              <p>
+                <strong>Customer Photo:</strong>
+                <a id="customerLink" href="#" target="_blank">
+<img id="customerPhotoDisplay" class="preview-image">
+</a>
+              </p>
+              <p>
+  <strong>Receipt Photo:</strong><br>
+ <a id="receiptLink" href="#" target="_blank"> <img id="receiptPhotoDisplay" class="preview-image"> </a>
+</p>
+              <p>
+                <strong>Mobile Number:</strong>
+                <span id="customerMobile"></span>
+              </p>
+</div>
+</div>
+              <div id="witnessBox" class="detail-card"> <h3 onclick="toggleSection('witnessContent')"> Witness Details ▼ </h3> <div id="witnessContent">
+              <p>
+                <strong>Witness Name:</strong> <span id="witnessName"></span>
+              </p>
+              <p>
+                <strong>Witness Father's Name:</strong>
+                <span id="witnessFatherName"></span>
+              </p>
+              <p>
+  <strong>Witness Photo:</strong><br>
+  <a id="witnessLink" href="#" target="_blank">
+<img id="witnessPhotoDisplay" class="preview-image">
+  </a>
+</p>
+</div>
+</div>
+              <div id="loanBox" class="detail-card"> <h3 onclick="toggleSection('loanContent')"> Loan Details ▼ </h3> <div id="loanContent">
+              <p><strong>Loan Amount:</strong> <span id="loanAmount"></span></p>
+              <p>
+                <strong>Given Amount:</strong> <span id="givenAmount"></span>
+              </p>
+              <p>
+                <strong>Customer Pay Amount:</strong>
+                <span id="customerPayAmount"></span>
+              </p>
+
+              <p><strong>Loan Date:</strong> <span id="loanDate"></span></p>
+              </div>
+              </div>
+              </div>
+
+             <!-- 🔥 INSTALLMENT TABLE (APRIL → MARCH) -->
+
+           
+
+<div class="loan-buttons">
+
+<button
+  type="button"
+  class="submit-btn"
+  onclick="openNewLoanForm()"
+>
+  ➕ Add New Loan
+</button>
+
+<button
+  type="button"
+  class="submit-btn history-btn"
+  onclick="toggleHistory()"
+>
+  📜 Loan History
+</button>
+
+</div>
+
+<h3 class="installment-heading" onclick="toggleSection('installmentBox')"> 📅 Installments ▼ </h3>
+
+<div id="installmentBox">
+
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Amount</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+  <td data-label="Month">April</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="4">
+  </td>
+  <td data-label="Date">
+    <input
+type="text"
+class="installmentDate"
+data-month="4"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+  </td>
+</tr>
+
+<tr>
+  <td data-label="Month">May</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="5">
+  </td>
+  <td data-label="Date">
+    <input
+type="text"
+class="installmentDate"
+data-month="5"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+  </td>
+</tr>
+
+<tr>
+  <td data-label="Month">June</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="6">
+  </td>
+  <td data-label="Date">
+   <input
+type="text"
+class="installmentDate"
+data-month="6"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+</tr>
+
+<tr>
+  <td data-label="Month">July</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="7">
+  </td>
+  <td data-label="Date">
+    <input
+type="text"
+class="installmentDate"
+data-month="7"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+
+<tr>
+  <td data-label="Month">August</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="8">
+  </td>
+  <td data-label="Date">
+   <input
+type="text"
+class="installmentDate"
+data-month="8"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+  </td>
+</tr>
+
+<tr>
+  <td data-label="Month">September</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="9">
+  </td>
+  <td data-label="Date">
+    <input
+type="text"
+class="installmentDate"
+data-month="9"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+  </td>
+</tr>
+
+<tr>
+  <td data-label="Month">October</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="10">
+  </td>
+  <td data-label="Date">
+    <input
+type="text"
+class="installmentDate"
+data-month="10"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+  </td>
+</tr>
+
+<tr>
+  <td data-label="Month">November</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="11">
+  </td>
+  <td data-label="Date">
+    <input
+type="text"
+class="installmentDate"
+data-month="11"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+</tr>
+
+<tr>
+  <td data-label="Month">December</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="12">
+  </td>
+  <td data-label="Date">
+    <input
+type="text"
+class="installmentDate"
+data-month="12"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+</tr>
+
+<tr>
+  <td data-label="Month">January</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="1">
+  </td>
+  <td data-label="Date">
+    <input
+type="text"
+class="installmentDate"
+data-month="1"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+</tr>
+
+<tr>
+  <td data-label="Month">February</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="2">
+  </td>
+  <td data-label="Date">
+    <input
+type="text"
+class="installmentDate"
+data-month="2"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+</tr>
+
+<tr>
+  <td data-label="Month">March</td>
+  <td data-label="Amount">
+    <input type="number" class="installmentInput" data-month="3">
+  </td>
+  <td data-label="Date">
+    <input
+type="text"
+class="installmentDate"
+data-month="3"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)">
+</tr>
+
+</tbody>
+</table>
+</div>
+<div id="newLoanForm" class="new-loan-form" style="display:none;">
+  <h3>➕ Add New Loan</h3>
+  
+  <input type="number" id="newLoanAmount" placeholder="Enter Loan Amount"><br><br>
+  <input
+type="text"
+id="newLoanDate"
+placeholder="dd/mm/yyyy"
+maxlength="10"
+oninput="formatDateInput(this)"><br><br>
+
+  <button type="button" class="submit-btn" onclick="submitNewLoan()" > Submit Loan </button>
+</div>
+
+
+
+              <div class="summary-box"> <div class="summary-card"> <h3>Total Paid</h3> <p>₹ <span id="totalPaid">0</span></p> </div>
+              <div class="summary-card"> <h3>Remaining Balance</h3> <p>₹ <span id="remainingBalance">0</span></p> </div> </div>
+<div class="action-buttons">
+
+<button
+  type="button"
+  class="submit-btn"
+  onclick="saveInstallments()"
+>
+  💾 Save Installments
+</button>
+
+<button
+  type="button"
+  class="submit-btn delete-btn"
+  onclick="deleteCustomer()"
+>
+  🗑 Delete Customer
+</button>
+
+</div>      
+
+<div id="loanHistory" style="display:none;">
+<div id="historyContent"></div>
+</div>
+          </section>
+        </form>
+      </main>
+      
+    </div>
+
+    <!-- JavaScript for search and installment calculation -->
+    <script>
+let loanAmount = 0;
+let totalPaid = 0;
+let currentLoanID = 0;
+let customerPayAmount = 0;
+
+function searchCustomer() {
+
+  const searchInput = document.getElementById("searchInput").value.trim();
+
+  if (!searchInput) {
+    document.getElementById("msg").innerText = "Please enter search term";
+    return;
+  }
+
+  document.getElementById("msg").innerText = "🔄 Loading...";
+
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "searchcus.php", true);
+  xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4 && xhr.status === 200) {
+
+      try {
+        const response = JSON.parse(xhr.responseText);
+        
+
+        if (response.status === "success") {
+          document.getElementById("msg").innerText = "";
+          // 🔥 CUSTOMER PHOTO
+const customerImg = document.getElementById("customerPhotoDisplay");
+const customerLink = document.getElementById("customerLink");
+
+if (response.customer.photo) {
+    customerImg.src = "view_image.php?id=" + response.customer.id + "&type=customer";
+    customerLink.href = "view_image.php?id=" + response.customer.id + "&type=customer";
+    customerImg.style.display = "block";
+} else {
+    customerImg.style.display = "none";
+}
+
+// 🔥 RECEIPT PHOTO
+const receiptImg = document.getElementById("receiptPhotoDisplay");
+const receiptLink = document.getElementById("receiptLink");
+
+if (response.customer.receiptPhoto) {
+    receiptImg.src = "view_image.php?id=" + response.customer.id + "&type=receipt";
+    receiptLink.href = "view_image.php?id=" + response.customer.id + "&type=receipt";
+    receiptImg.style.display = "block";
+} else {
+    receiptImg.style.display = "none";
+}
+
+// 🔥 WITNESS PHOTO
+const witnessImg = document.getElementById("witnessPhotoDisplay");
+const witnessLink = document.getElementById("witnessLink");
+
+if (response.customer.witnessPhoto) {
+    witnessImg.src = "view_image.php?id=" + response.customer.id + "&type=witness";
+    witnessLink.href = "view_image.php?id=" + response.customer.id + "&type=witness";
+    witnessImg.style.display = "block";
+} else {
+    witnessImg.style.display = "none";
+}
+
+          // Populate data
+          document.getElementById("customerID").innerText = response.customer.customerID;
+          document.getElementById("customerName").innerText = response.customer.name;
+          document.getElementById("customerFatherName").innerText = response.customer.fatherName;
+          document.getElementById("customerMobile").innerText = response.customer.mobile;
+          document.getElementById("witnessName").innerText = response.customer.witnessName;
+          document.getElementById("witnessFatherName").innerText = response.customer.witnessFatherName;
+          document.getElementById("loanAmount").innerText = response.customer.loanAmount;
+          document.getElementById("givenAmount").innerText = response.customer.givenAmount;
+          document.getElementById("loanDate").innerText = response.customer.loanDate;
+          document.getElementById("customerPayAmount").innerText = response.customer.customerPayAmount;
+
+          loanAmount = parseFloat(response.customer.loanAmount);
+
+          customerPayAmount =
+parseFloat(response.customer.customerPayAmount);
+          currentLoanID = response.customer.loan_id;
+
+          document.getElementById("customerDetails").style.display = "block";
+          document.getElementById("customerBox").style.display = "block";
+
+          // Clear inputs
+          const installmentInputs = document.querySelectorAll(".installmentInput");
+          const installmentDates = document.querySelectorAll(".installmentDate");
+
+          installmentInputs.forEach(i => {
+            i.value = "";
+            i.disabled = false;
+          });
+
+          installmentDates.forEach(i => {
+            i.value = "";
+            i.disabled = false;
+          });
+
+          // Fill installments
+          if (response.installments && response.installments.length > 0) {
+            response.installments.forEach(inst => {
+              const input = document.querySelector(`.installmentInput[data-month='${inst.month}']`);
+              const date = document.querySelector(`.installmentDate[data-month='${inst.month}']`);
+
+              if (input) input.value = inst.amount;
+              if (date) date.value = inst.date;
+
+              if (input && inst.amount > 0) input.disabled = true;
+              if (date && inst.date) date.disabled = true;
+            });
+          }
+
+          updateInstallment();
+
+
+        } else {
+
+          document.getElementById("msg").innerText = "No customer found";
+
+        }
+
+      } catch (e) {
+        console.error("Error parsing response:", e);
+        document.getElementById("msg").innerText = "Server response error";
+      }
+    }
+  };
+
+  xhr.send("searchInput=" + encodeURIComponent(searchInput));
+}
+
+function updateInstallment() {
+  totalPaid = 0;
+
+  document.querySelectorAll(".installmentInput").forEach(input => {
+    totalPaid += parseFloat(input.value) || 0;
+  });
+
+
+  const remaining = customerPayAmount - totalPaid;
+
+  document.getElementById("totalPaid").innerText = totalPaid.toFixed(2);
+  document.getElementById("remainingBalance").innerText = remaining.toFixed(2);
+}
+
+function formatDateInput(input){
+
+    let value =
+    input.value.replace(/\D/g,'');
+
+    if(value.length > 8){
+        value = value.substring(0,8);
+    }
+
+    if(value.length > 4){
+
+        value =
+        value.substring(0,2) + "/" +
+        value.substring(2,4) + "/" +
+        value.substring(4);
+
+    }
+    else if(value.length > 2){
+
+        value =
+        value.substring(0,2) + "/" +
+        value.substring(2);
+    }
+
+    input.value = value;
+}
+
+function saveInstallments() {
+  const customerID = document.getElementById("customerID").innerText;
+  const installments = [];
+
+  const inputs = document.querySelectorAll(".installmentInput");
+  const dates = document.querySelectorAll(".installmentDate");
+
+  for (let i = 0; i < inputs.length; i++) {
+    const amount = parseFloat(inputs[i].value);
+    const date = dates[i].value;
+    const month = parseInt(inputs[i].dataset.month);
+
+    const hasAmount =
+!isNaN(amount) &&
+amount > 0;
+
+const hasDate =
+date.trim() !== "";
+
+if(
+    (hasAmount && !hasDate) ||
+    (!hasAmount && hasDate)
+){
+
+    alert(
+      "Please enter both amount and date"
+    );
+
+    return;
+}
+
+if(hasAmount && hasDate){
+
+    installments.push({
+      month,
+      amount,
+      date
+    });
+}
+  }
+
+  if (installments.length === 0) {
+    document.getElementById("msg").innerText = "Enter at least one installment.";
+    return;
+  }
+
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "installment.php", true);
+  xhr.setRequestHeader("Content-Type", "application/json");
+
+  xhr.onreadystatechange = function () {
+
+  if (xhr.readyState === 4 && xhr.status === 200) {
+
+    const res = JSON.parse(xhr.responseText);
+
+    if(res.status === "success"){
+
+      alert("✅ Installments saved successfully!");
+
+      document.getElementById("msg").innerText =
+      res.message;
+
+      searchCustomer();
+
+    }else{
+
+      alert("❌ " + res.message);
+
+      document.getElementById("msg").innerText =
+      res.message;
+    }
+  }
+};
+
+  xhr.send(JSON.stringify({
+    customerID,
+    loan_id: currentLoanID,
+    installments
+  }));
+  
+}
+function deleteCustomer() {
+  const customerID = document.getElementById("customerID").innerText;
+
+  if (!customerID) {
+    document.getElementById("msg").innerText = "No customer selected.";
+    return;
+  }
+
+  if (!confirm("Are you sure you want to delete this customer?")) return;
+
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "delete-customer.php", true);
+
+  const formData = new FormData();
+  formData.append("customerID", customerID);
+
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4 && xhr.status === 200) {
+      console.log(xhr.responseText);
+
+      const res = JSON.parse(xhr.responseText);
+      document.getElementById("msg").innerText = res.message;
+
+      if (res.status === "success") {
+        document.getElementById("customerDetails").style.display = "none";
+        document.getElementById("searchInput").value = "";
+      }
+      
+    }
+  };
+  
+
+  xhr.send(formData);
+}
+function openNewLoanForm() {
+  document.getElementById("newLoanForm").style.display = "block";
+}
+function submitNewLoan() {
+  const customerID = document.getElementById("customerID").innerText;
+  const loanAmount = document.getElementById("newLoanAmount").value;
+  const loanDate = document.getElementById("newLoanDate").value;
+
+  if (!loanAmount || !loanDate) {
+    document.getElementById("msg").innerText = "Please fill all fields.";
+    return;
+  }
+
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "add_new_loan.php", true);
+  xhr.setRequestHeader("Content-Type", "application/json");
+
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4 && xhr.status === 200) {
+      const res = JSON.parse(xhr.responseText);
+      document.getElementById("msg").innerText = res.message;
+
+      if (res.status === "success") {
+        document.getElementById("newLoanForm").style.display = "none";
+        searchCustomer(); // refresh data
+      }
+    }
+  };
+
+  xhr.send(JSON.stringify({
+    customerID,
+    loanAmount,
+    loanDate
+  }));
+}
+function toggleHistory() {
+  const historyDiv = document.getElementById("loanHistory");
+
+  if (historyDiv.style.display === "none") {
+    historyDiv.style.display = "block";
+    loadLoanHistory(); // load data
+  } else {
+    historyDiv.style.display = "none";
+  }
+}
+function loadLoanHistory() {
+  const customerID = document.getElementById("customerID").innerText;
+
+  const xhr = new XMLHttpRequest();
+  xhr.open("GET", "loan_history.php?customerID=" + customerID, true);
+
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4 && xhr.status === 200) {
+
+      const data = JSON.parse(xhr.responseText);
+      let html = "";
+
+      if (data.length === 0) {
+        html = "<p>No previous loans found</p>";
+      } else {
+
+        const months = {
+            4: "April", 5: "May", 6: "June", 7: "July",
+            8: "August", 9: "September", 10: "October",
+            11: "November", 12: "December", 1: "January",
+            2: "February", 3: "March"
+          };
+
+        data.forEach((loan, index) => {
+
+          html += `
+
+<div class="history-card">
+  
+  <h2>Loan ${index + 1}</h2>
+
+  <!-- 🔥 LOAN SUMMARY -->
+  <div class="history-summary">
+    <p><b>Amount:</b> ${loan.loanAmount}</p>
+    <p><b>Date:</b> ${loan.loanDate}</p>
+    <p><b>Total Paid:</b> ${loan.totalPaid}</p>
+    <p><b>Remaining:</b> ${loan.remaining}</p>
+  </div>
+
+  <!-- 🔥 INSTALLMENT TABLE -->
+  <table class="history-table">
+    <thead>
+      <tr>
+        <th>Month</th>
+        <th>Amount</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+`;
+
+          
+
+         loan.installments.forEach(inst => {
+
+  html += `
+<tr>
+  <td data-label="Month">${months[inst.month]}</td>
+  <td data-label="Amount">${inst.amount}</td>
+  <td data-label="Date">${inst.date}</td>
+</tr>
+`;
+
+});
+
+          html += `
+    </tbody>
+  </table>
+</div>
+`;
+        });
+      }
+
+      document.getElementById("historyContent").innerHTML = html;
+    }
+  };
+
+  xhr.send();
+}
+
+function toggleSection(id) {
+  const el = document.getElementById(id);
+
+  if (el.style.display === "none") {
+    el.style.display = "block";
+  } else {
+    el.style.display = "none";
+  }
+}
+
+function toggleSidebar() {
+
+  const sidebar =
+  document.getElementById("sidebar");
+
+  const overlay =
+  document.getElementById("overlay");
+
+  const menuBtn =
+  document.querySelector(".mobile-menu-btn");
+
+  sidebar.classList.toggle("active");
+
+  overlay.classList.toggle("show");
+
+  if(sidebar.classList.contains("active")){
+
+    menuBtn.style.display = "none";
+
+  }else{
+
+    menuBtn.style.display = "flex";
+  }
+}
+
+function closeSidebar(){
+
+  document
+  .getElementById("sidebar")
+  .classList.remove("active");
+
+  document
+  .getElementById("overlay")
+  .classList.remove("show");
+
+  document
+  .querySelector(".mobile-menu-btn")
+  .style.display = "flex";
+}
+let lastScrollTop = 0;
+
+window.addEventListener("scroll", function () {
+
+  const menuBtn =
+  document.querySelector(".mobile-menu-btn");
+
+  let currentScroll =
+  window.pageYOffset ||
+  document.documentElement.scrollTop;
+
+  if (currentScroll > lastScrollTop) {
+
+    // Scroll Down
+    menuBtn.style.display = "none";
+
+  } else {
+
+    // Scroll Up
+    menuBtn.style.display = "flex";
+  }
+
+  lastScrollTop = currentScroll <= 0
+  ? 0
+  : currentScroll;
+
+});
+
+</script>
+  </body>
+</html>
